@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0055A4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Grammaire Française – Pratique Quotidienne</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── TOP HEADER ─────────────────────────────────────────── -->
+  <header class="app-header" id="app-header">
+    <div class="header-left">
+      <button class="icon-btn" id="btn-menu" aria-label="Menu" onclick="App.showScreen('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="app-title">Grammaire&nbsp;FR</span>
+    </div>
+    <div class="header-right">
+      <div class="streak-badge" id="streak-badge" title="Série de jours">
+        <span class="streak-flame">🔥</span>
+        <span id="streak-count">0</span>
+      </div>
+      <div class="timer-pill" id="timer-pill" title="Temps de session">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 5V3M9 3h6M12 9v4l2 2"/></svg>
+        <span id="timer-display">0:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── SESSION PROGRESS BAR ───────────────────────────────── -->
+  <div class="session-progress-wrap" id="session-progress-wrap">
+    <div class="session-progress-bar" id="session-progress-bar"></div>
+    <span class="session-goal-label" id="session-goal-label">0 / 10 min</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: HOME                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main id="screen-home" class="screen active">
+
+    <!-- Daily greeting -->
+    <section class="home-hero">
+      <div class="hero-left">
+        <div class="hero-greeting" id="hero-greeting">Bonjour !</div>
+        <div class="hero-date" id="hero-date"></div>
+      </div>
+      <div class="hero-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="34"/>
+          <circle class="ring-fill" id="ring-fill" cx="40" cy="40" r="34"
+                  stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+        </svg>
+        <div class="ring-inner">
+          <span id="ring-percent">0%</span>
+          <small>objectif</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's stats bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num" id="stat-score">0</span>
+        <span class="stat-lbl">score</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-correct">0</span>
+        <span class="stat-lbl">justes</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-wrong">0</span>
+        <span class="stat-lbl">erreurs</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-streak-home">0</span>
+        <span class="stat-lbl">🔥 jours</span>
+      </div>
+    </div>
+
+    <!-- Exercise mode cards -->
+    <h2 class="section-title">Choisir un exercice</h2>
+
+    <div class="mode-grid">
+
+      <button class="mode-card" onclick="App.startExercise('conjugation')" aria-label="Conjugaison – Remplir les blancs">
+        <div class="mode-icon" style="background:#E3F2FD">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0055A4" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="mode-info">
+          <strong>Conjugaison</strong>
+          <span>Écris la bonne forme verbale</span>
+        </div>
+        <div class="mode-badge blue">Remplir</div>
+      </button>
+
+      <button class="mode-card" onclick="App.startExercise('multiple_choice')" aria-label="Choix multiple">
+        <div class="mode-icon" style="background:#FFF3E0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E65100" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <div class="mode-info">
+          <strong>Choix Multiple</strong>
+          <span>Grammaire & conjugaison</span>
+        </div>
+        <div class="mode-badge orange">QCM</div>
+      </button>
+
+      <button class="mode-card" onclick="App.startExercise('sentence')" aria-label="Compléter la phrase">
+        <div class="mode-icon" style="background:#E8F5E9">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h8"/></svg>
+        </div>
+        <div class="mode-info">
+          <strong>Phrase à compléter</strong>
+          <span>Conjugue dans le contexte</span>
+        </div>
+        <div class="mode-badge green">Contexte</div>
+      </button>
+
+      <button class="mode-card" onclick="App.startExercise('flashcard')" aria-label="Cartes mémoire">
+        <div class="mode-icon" style="background:#F3E5F5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6A1B9A" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <div class="mode-info">
+          <strong>Cartes Mémoire</strong>
+          <span>Règles & expressions B2</span>
+        </div>
+        <div class="mode-badge purple">Flash</div>
+      </button>
+
+    </div>
+
+    <!-- Focus filter -->
+    <h2 class="section-title" style="margin-top:1.5rem">Focus</h2>
+    <div class="focus-chips" id="focus-chips">
+      <button class="chip active" data-focus="all" onclick="App.setFocus('all', this)">Tout</button>
+      <button class="chip" data-focus="irrégulier" onclick="App.setFocus('irrégulier', this)">Irréguliers</button>
+      <button class="chip" data-focus="1er groupe" onclick="App.setFocus('1er groupe', this)">1er groupe</button>
+      <button class="chip" data-focus="2e groupe" onclick="App.setFocus('2e groupe', this)">2e groupe</button>
+      <button class="chip" data-focus="être" onclick="App.setFocus('être', this)">Avec être</button>
+      <button class="chip" data-focus="modal" onclick="App.setFocus('modal', this)">Modaux</button>
+    </div>
+
+    <!-- Tense multi-select toggles -->
+    <div class="tense-toggles-wrap">
+      <div class="tense-toggles-header">
+        <span class="section-title" style="margin:0">Temps à pratiquer</span>
+        <div class="tense-toggles-actions">
+          <button class="tense-all-btn" onclick="App.setAllTenses(true)"  title="Tout sélectionner">Tout</button>
+          <button class="tense-all-btn" onclick="App.setAllTenses(false)" title="Tout désélectionner">Aucun</button>
+          <span class="tense-count-badge" id="tense-count-badge">7 / 7</span>
+        </div>
+      </div>
+      <div class="tense-toggles-grid" id="tense-toggles-grid">
+
+        <button class="tense-toggle-btn active" data-tense="présent"
+                style="--tc:#0055A4;--tc-bg:#E3F2FD"
+                onclick="App.setTense('présent')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Présent</span>
+        </button>
+
+        <button class="tense-toggle-btn active" data-tense="imparfait"
+                style="--tc:#2563EB;--tc-bg:#DBEAFE"
+                onclick="App.setTense('imparfait')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Imparfait</span>
+        </button>
+
+        <button class="tense-toggle-btn active" data-tense="passé_composé"
+                style="--tc:#DC2626;--tc-bg:#FEE2E2"
+                onclick="App.setTense('passé_composé')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Passé Composé</span>
+        </button>
+
+        <button class="tense-toggle-btn active" data-tense="futur"
+                style="--tc:#16A34A;--tc-bg:#DCFCE7"
+                onclick="App.setTense('futur')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Futur Simple</span>
+        </button>
+
+        <button class="tense-toggle-btn active" data-tense="conditionnel"
+                style="--tc:#D97706;--tc-bg:#FEF3C7"
+                onclick="App.setTense('conditionnel')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Conditionnel</span>
+        </button>
+
+        <button class="tense-toggle-btn active" data-tense="subjonctif"
+                style="--tc:#7C3AED;--tc-bg:#EDE9FE"
+                onclick="App.setTense('subjonctif')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Subjonctif</span>
+        </button>
+
+        <button class="tense-toggle-btn active" data-tense="impératif"
+                style="--tc:#C2410C;--tc-bg:#FFEDD5"
+                onclick="App.setTense('impératif')">
+          <span class="tt-dot"></span>
+          <span class="tt-label">Impératif</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Weak spots (shown after enough data) -->
+    <div id="weak-spots-section" class="weak-section hidden">
+      <h2 class="section-title">Points faibles <span class="badge-count" id="weak-count">0</span></h2>
+      <div id="weak-list" class="weak-list"></div>
+    </div>
+
+    <!-- Bottom spacer -->
+    <div style="height:5rem"></div>
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: EXERCISE                                      -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main id="screen-exercise" class="screen">
+
+    <!-- Exercise header bar -->
+    <div class="ex-header">
+      <button class="icon-btn" onclick="App.showScreen('home')" aria-label="Retour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      </button>
+      <div class="ex-type-label" id="ex-type-label">Conjugaison</div>
+      <div class="ex-progress-text" id="ex-progress-text">1 / 10</div>
+    </div>
+
+    <!-- Exercise progress bar -->
+    <div class="ex-progress-track">
+      <div class="ex-progress-fill" id="ex-progress-fill" style="width:0%"></div>
+    </div>
+
+    <!-- ── CONJUGATION / SENTENCE FILL EXERCISE ── -->
+    <div id="ex-fill" class="ex-panel hidden">
+      <div class="ex-card">
+        <div class="ex-tense-label" id="fill-tense-label"></div>
+        <div class="ex-question" id="fill-question"></div>
+        <div class="fill-hint" id="fill-hint"></div>
+      </div>
+
+      <!-- Tip dropdown -->
+      <div class="tip-wrap" id="fill-tip-wrap">
+        <button class="tip-toggle" id="fill-tip-btn" onclick="App.toggleTip('fill')" aria-expanded="false">
+          <span class="tip-toggle-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span>
+          <span class="tip-toggle-label">Astuce &amp; formation</span>
+          <span class="tip-toggle-arrow" id="fill-tip-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="tip-panel" id="fill-tip-panel" aria-hidden="true">
+          <div class="tip-content" id="fill-tip-content"></div>
+        </div>
+      </div>
+
+      <div class="fill-input-row">
+        <input type="text" id="fill-input" class="fill-input" placeholder="Votre réponse..."
+               autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+               onkeydown="if(event.key==='Enter') App.submitFill()" />
+        <button class="btn-submit" onclick="App.submitFill()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="fill-feedback hidden" id="fill-feedback">
+        <div class="feedback-icon" id="fill-fb-icon"></div>
+        <div class="feedback-text" id="fill-fb-text"></div>
+        <div class="feedback-explain" id="fill-fb-explain"></div>
+        <button class="btn-next" onclick="App.nextExercise()">Suivant →</button>
+      </div>
+    </div>
+
+    <!-- ── MULTIPLE CHOICE EXERCISE ── -->
+    <div id="ex-mc" class="ex-panel hidden">
+      <div class="ex-card">
+        <div class="ex-tense-label" id="mc-tense-label"></div>
+        <div class="ex-question" id="mc-question"></div>
+      </div>
+
+      <!-- Tip dropdown (MC) -->
+      <div class="tip-wrap" id="mc-tip-wrap">
+        <button class="tip-toggle" id="mc-tip-btn" onclick="App.toggleTip('mc')" aria-expanded="false">
+          <span class="tip-toggle-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span>
+          <span class="tip-toggle-label">Astuce &amp; formation</span>
+          <span class="tip-toggle-arrow" id="mc-tip-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="tip-panel" id="mc-tip-panel" aria-hidden="true">
+          <div class="tip-content" id="mc-tip-content"></div>
+        </div>
+      </div>
+
+      <div class="mc-choices" id="mc-choices"></div>
+      <div class="fill-feedback hidden" id="mc-feedback">
+        <div class="feedback-icon" id="mc-fb-icon"></div>
+        <div class="feedback-text" id="mc-fb-text"></div>
+        <div class="feedback-explain" id="mc-fb-explain"></div>
+        <button class="btn-next" onclick="App.nextExercise()">Suivant →</button>
+      </div>
+    </div>
+
+    <!-- ── FLASHCARD EXERCISE ── -->
+    <div id="ex-flash" class="ex-panel hidden">
+      <div class="flash-scene" id="flash-scene" onclick="App.flipCard()">
+        <div class="flash-card" id="flash-card">
+          <div class="flash-front">
+            <div class="flash-set-name" id="flash-set-name"></div>
+            <div class="flash-front-text" id="flash-front-text"></div>
+            <div class="flash-tap-hint">Toucher pour retourner</div>
+          </div>
+          <div class="flash-back">
+            <div class="flash-back-text" id="flash-back-text"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flash-actions hidden" id="flash-actions">
+        <button class="btn-flash-no" onclick="App.rateCard(false)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          À revoir
+        </button>
+        <button class="btn-flash-yes" onclick="App.rateCard(true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Connu
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: STATS                                         -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main id="screen-stats" class="screen">
+    <h1 class="screen-title">Statistiques</h1>
+
+    <!-- Weekly streak calendar -->
+    <section class="stats-card">
+      <h2 class="stats-card-title">Série &amp; activité (7 derniers jours)</h2>
+      <div class="week-calendar" id="week-calendar"></div>
+      <div class="streak-summary">
+        Série actuelle : <strong id="streak-display">0 jour(s)</strong> &nbsp;|&nbsp;
+        Meilleure : <strong id="best-streak-display">0 jour(s)</strong>
+      </div>
+    </section>
+
+    <!-- Score chart -->
+    <section class="stats-card">
+      <h2 class="stats-card-title">Score quotidien (7 derniers jours)</h2>
+      <canvas id="score-chart" width="600" height="180" style="width:100%;height:auto"></canvas>
+    </section>
+
+    <!-- Accuracy by tense -->
+    <section class="stats-card">
+      <h2 class="stats-card-title">Précision par temps verbal</h2>
+      <div id="tense-accuracy-list" class="accuracy-list"></div>
+    </section>
+
+    <!-- Weak verbs -->
+    <section class="stats-card">
+      <h2 class="stats-card-title">Verbes à renforcer</h2>
+      <div id="weak-verbs-list" class="weak-verbs-list"></div>
+    </section>
+
+    <!-- Reset -->
+    <section class="stats-card danger-card">
+      <button class="btn-danger" onclick="App.confirmReset()">
+        Réinitialiser toutes les données
+      </button>
+    </section>
+
+    <div style="height:5rem"></div>
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: SETTINGS                                      -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main id="screen-settings" class="screen">
+    <h1 class="screen-title">Paramètres</h1>
+
+    <section class="settings-section">
+      <h2 class="settings-title">Objectif quotidien</h2>
+      <div class="setting-row">
+        <label for="goal-slider">Durée minimum par session</label>
+        <div class="slider-row">
+          <input type="range" id="goal-slider" min="5" max="30" step="5" value="10"
+                 oninput="App.updateGoal(this.value)" />
+          <span id="goal-value">10 min</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="settings-title">Difficulté</h2>
+      <div class="setting-row">
+        <label>Niveau</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="difficulty" value="easy" onchange="App.setDifficulty('easy')" />
+            Facile (temps courants)
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="difficulty" value="medium" checked onchange="App.setDifficulty('medium')" />
+            Intermédiaire (tout)
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="difficulty" value="hard" onchange="App.setDifficulty('hard')" />
+            Avancé (subjonctif +)
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="settings-title">Affichage</h2>
+      <div class="setting-row toggle-row">
+        <label for="toggle-dark">Mode sombre</label>
+        <button class="toggle" id="toggle-dark" role="switch" aria-checked="false"
+                onclick="App.toggleDark(this)">
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="setting-row toggle-row">
+        <label for="toggle-accents">Ignorer les accents dans les réponses</label>
+        <button class="toggle" id="toggle-accents" role="switch" aria-checked="true"
+                onclick="App.toggleAccents(this)">
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="setting-row toggle-row">
+        <label for="toggle-sound">Sons</label>
+        <button class="toggle" id="toggle-sound" role="switch" aria-checked="false"
+                onclick="App.toggleSound(this)">
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="settings-title">Base de données</h2>
+      <p class="settings-note">
+        La base actuelle contient <strong id="db-verb-count">47</strong> verbes.<br>
+        Pour utiliser la base complète (6 358 verbes de l'Académie française), lancez :
+      </p>
+      <code class="code-block">python scripts/prepare_data.py</code>
+      <p class="settings-note">Puis rechargez la page.</p>
+    </section>
+
+    <div style="height:5rem"></div>
+  </main>
+
+
+  <!-- ── BOTTOM NAVIGATION ──────────────────────────────────── -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="App.showScreen('home')" aria-label="Accueil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button class="nav-btn" id="nav-stats" onclick="App.showScreen('stats')" aria-label="Statistiques">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Stats</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="App.showScreen('settings')" aria-label="Paramètres">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span>Réglages</span>
+    </button>
+  </nav>
+
+  <!-- ── TOAST NOTIFICATION ─────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ── MODAL OVERLAY ──────────────────────────────────────── -->
+  <div class="modal-overlay hidden" id="modal-overlay" onclick="App.closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="App.closeModal()">Annuler</button>
+        <button class="btn-modal-confirm" id="modal-confirm-btn">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

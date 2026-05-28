@@ -1,0 +1,8 @@
+scripts/verbs_cache.min.json
+js/data_curated_backup.js
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
